@@ -1,0 +1,1460 @@
+@charset "utf-8";
+
+.main-content {
+  width: calc(100% - 7.5rem);
+  margin-right: 7.5rem;
+  margin-left: auto;
+  background-color: var(--color-gofun);
+}
+
+.mv {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url('../img/top_MV.webp');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+.mv::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid var(--color-gofun);
+  pointer-events: none;
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .mv::after {
+    inset: 15px;
+  }
+}
+
+.mv-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10%;
+  min-width: 60px;
+  z-index: 20;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
+}
+
+.concept {
+  padding: 160px 0;
+  background-color: var(--color-shiraume);
+}
+
+.concept-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.concept-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  max-width: 1000px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(80px);
+  transition: opacity 1.2s cubic-bezier(0.33, 1, 0.68, 1),
+    transform 1.2s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.concept-content.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.concept-text {
+  flex: 0 1 400px;
+}
+
+.concept-title {
+  font-size: 1.75rem;
+  white-space: nowrap;
+  letter-spacing: 0.2em;
+  margin-bottom: 50px;
+}
+
+.concept-desc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+.concept-desc {
+  font-size: 0.9rem;
+  line-height: 2.0;
+  letter-spacing: 0.1em;
+}
+
+.concept-images {
+  flex: 0 1 500px;
+  position: relative;
+  height: 480px;
+}
+
+.concept-images img {
+  position: absolute;
+  width: 60%;
+  height: auto;
+  box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.15);
+  transition: transform 0.5s ease;
+}
+
+.img-top {
+  top: 0;
+  right: 5%;
+  z-index: 1;
+  transform: rotate(3deg);
+}
+
+.img-middle {
+  top: 50%;
+  left: 10%;
+  transform: translate(0, -50%) rotate(-3deg);
+  z-index: 2;
+}
+
+.img-bottom {
+  bottom: 0;
+  right: 10%;
+  z-index: 3;
+  transform: rotate(2deg);
+}
+
+@media (max-width: 900px) {
+  .concept {
+    padding: 80px 20px;
+  }
+
+  .concept-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 60px;
+  }
+
+  .concept-title {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    white-space: normal;
+  }
+
+  .concept-images {
+    width: 100%;
+    max-width: 500px;
+    height: 400px;
+  }
+
+  .img-middle {
+    left: 5%;
+  }
+}
+
+.container {
+  max-width: 1000px;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.features {
+  background-color: var(--color-shiraume);
+  padding: 120px 0;
+}
+
+.features .container {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+  margin-left: 0;
+  margin-right: auto;
+  max-width: 1000px;
+  width: 95%;
+  padding: 0 40px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5%;
+  padding: 160px 0;
+}
+
+.feature-item.is-reverse {
+  flex-direction: row-reverse;
+}
+
+.feature-img {
+  flex: 0 0 50%;
+}
+
+.feature-img img {
+  aspect-ratio: 4 / 3;
+}
+
+.feature-text {
+  flex: 0 0 42%;
+}
+
+.feature-title {
+  font-size: 1.35rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  font-weight: 500;
+  color: var(--color-roiro);
+}
+
+.feature-desc {
+  font-size: 0.85rem;
+  line-height: 2;
+  margin-bottom: 30px;
+}
+
+.btn-more {
+  display: inline-block;
+  padding: 15px 70px 15px 20px;
+  border: 1px solid #333;
+  font-size: 0.85rem;
+  position: relative;
+  color: #333;
+  background: transparent;
+  transition: padding 0.3s cubic-bezier(0.33, 1, 0.68, 1),
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.btn-more::after {
+  content: "";
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  width: 50px;
+  height: 1px;
+  background: #333;
+  transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.btn-more::before {
+  content: "";
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background: #333;
+  transform: rotate(-45deg);
+  transform-origin: right center;
+  transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.btn-more:hover {
+  padding-left: 30px;
+  padding-right: 60px;
+}
+
+.btn-more:hover::after {
+  transform: translateX(10px);
+}
+
+.btn-more:hover::before {
+  transform: translateX(10px) rotate(-45deg);
+}
+
+.news {
+  padding: 100px 0;
+  background: var(--color-shiraume);
+}
+
+.news-main-title {
+  font-size: 1.8rem;
+  margin-bottom: 50px;
+  text-align: left;
+}
+
+.news-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 60px;
+}
+
+.news-item-link {
+  display: block;
+  padding-block: 18px;
+  color: inherit;
+  text-decoration: none;
+  background-color: transparent;
+  transition: background-color 0.3s ease, opacity 0.3s ease;
+  border-top: 1px dashed #b5b5b5;
+  border-bottom: 1px dashed #b5b5b5;
+}
+
+.news-list .news-item-link:nth-child(n+3) {
+  border-top: none;
+}
+
+.news-item-link:hover {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  opacity: 0.85;
+}
+
+.news-item {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.news-thumb {
+  width: 100px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news-body time {
+  font-size: 0.8rem;
+}
+
+.news-body p {
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.news-btn-area {
+  margin-top: 60px;
+}
+
+.middle-images-area {
+  display: block;
+  width: 100%;
+}
+
+.mid-img {
+  width: 100%;
+  height: 300px;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+}
+
+.mid-img::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.mid-img.item-01 {
+  background-image: url('../img/top_MV.webp');
+}
+
+.mid-img.item-02 {
+  background-image: url('../img/top01.webp');
+}
+
+@media (max-width: 900px) {
+  .features .container {
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    margin: 0 auto;
+    width: 90%;
+    padding: 0;
+  }
+
+  .feature-item {
+    padding: 80px 0;
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .feature-item.is-reverse {
+    flex-direction: column;
+  }
+
+  .feature-img {
+    width: 100%;
+  }
+
+  .feature-text {
+    width: 100%;
+  }
+
+  .feature-title {
+    font-size: 1.2rem;
+  }
+
+  .feature-desc {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 30px auto;
+    text-align: left;
+    font-size: 0.8rem;
+    line-height: 1.8;
+  }
+
+  .news-list {
+    grid-template-columns: 1fr;
+  }
+
+  .news-btn-area {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .news-btn-area .btn-more {
+    transform: none;
+  }
+
+  .middle-images-area {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Sub Page Main Visual (下層ページ共通MV設定)
+   ========================================================================== */
+.sub-mv {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+.sub-mv.is-about {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    url("../img/room_MV.webp");
+}
+
+.sub-mv::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid var(--color-gofun);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.sub-mv-inner {
+  position: absolute;
+  left: 8%;
+  bottom: 12%;
+  z-index: 20;
+}
+
+.sub-page-title {
+  color: var(--color-gofun);
+  font-size: 2.5rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+}
+
+.sub-mv-logo {
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  z-index: 30;
+  width: 85px;
+}
+
+.sub-mv-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+     Greeting Section (aboutページ専用・ご挨拶エリア)
+     ========================================================================== */
+.greeting {
+  padding: 140px 0;
+  background-color: var(--color-shiraume);
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.greeting-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 4%;
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+}
+
+.greeting-text-group {
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  max-width: 100%;
+  width: max-content;
+  height: max-content;
+  box-sizing: border-box;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.greeting-title {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  letter-spacing: 0.4em;
+  font-weight: 500;
+  color: var(--color-roiro);
+  line-height: 1;
+  margin-left: clamp(30px, 6vw, 80px);
+}
+
+.greeting-text-group p {
+  font-size: clamp(0.85rem, 1.3vw, 0.95rem);
+  line-height: 2.5;
+  letter-spacing: 0.15em;
+  color: var(--color-roiro);
+  margin-left: 20px;
+  white-space: nowrap;
+}
+
+.greeting-text-group p:last-child {
+  margin-left: 0;
+}
+
+/* ==========================================================================
+     Middle Banner (aboutページ専用・中央の横長画像)
+     ========================================================================== */
+.about-middle-banner {
+  width: 100%;
+  height: 300px;
+  background-image: url("../img/about01.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+/* ==========================================================================
+     About News Section (aboutページ専用・お知らせエリア)
+     ========================================================================== */
+.about-news {
+  padding: 140px 0;
+  background-color: var(--color-shiraume);
+}
+
+.about-news-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+.about-news-head {
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-shrink: 0;
+}
+
+.about-news-title {
+  font-size: 1.8rem;
+  letter-spacing: 0.4em;
+  color: var(--color-roiro);
+  font-weight: 500;
+}
+
+.about-news-all-link {
+  font-size: 0.85rem;
+  color: #666;
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  transition: color 0.3s ease;
+}
+
+.about-news-all-link:hover {
+  color: var(--color-usuiro);
+}
+
+.about-news-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-news-item-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dashed #b5b5b5;
+}
+
+.about-news-item-link:first-child {
+  border-top: 1px dashed #b5b5b5;
+}
+
+/* ホバーエフェクト：背景を白く */
+.about-news-item-link:hover .about-news-item {
+  background-color: #ffffff;
+}
+
+.about-news-item {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 24px 20px;
+  background-color: transparent;
+  transition: background-color 0.3s ease;
+}
+
+.about-news-thumb {
+  width: 110px;
+  height: 66px;
+  flex-shrink: 0;
+}
+
+.about-news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-news-body {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  flex: 1;
+}
+
+.about-news-body time {
+  font-size: 0.85rem;
+  color: #555;
+  letter-spacing: 0.05em;
+}
+
+.about-news-body p {
+  font-size: 0.9rem;
+  color: var(--color-roiro);
+}
+
+@media (max-width: 900px) {
+  .sub-mv {
+    height: 100vh;
+  }
+
+  .sub-mv::after {
+    inset: 15px;
+  }
+
+  .sub-page-title {
+    font-size: 1.8rem;
+  }
+
+  .greeting {
+    padding: 80px 20px;
+    overflow-x: visible;
+  }
+
+  .greeting-text-group {
+    writing-mode: horizontal-tb;
+    -webkit-writing-mode: horizontal-tb;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    width: 100%;
+    max-width: 1000px;
+    height: auto;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .greeting-title {
+    text-align: center;
+    letter-spacing: 0.3em;
+    margin-left: 0;
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+  }
+
+  .greeting-text-group p {
+    text-align: center;
+    line-height: 2.2;
+    font-size: 0.85rem;
+    margin-left: 0;
+    white-space: normal;
+  }
+
+  .about-middle-banner {
+    height: 180px;
+  }
+
+  .about-news {
+    padding: 80px 20px;
+  }
+
+  .about-news-container {
+    flex-direction: column;
+    gap: 40px;
+    padding: 0;
+  }
+
+  .about-news-head {
+    writing-mode: horizontal-tb;
+    -webkit-writing-mode: horizontal-tb;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    gap: 0;
+    border-bottom: 2px solid var(--color-roiro);
+    padding-bottom: 10px;
+  }
+
+  .about-news-title {
+    font-size: 1.4rem;
+    letter-spacing: 0.1em;
+  }
+
+  .about-news-list {
+    width: 100%;
+  }
+
+  .about-news-item {
+    gap: 20px;
+    padding: 20px 10px;
+  }
+
+  .about-news-thumb {
+    width: 90px;
+    height: 54px;
+  }
+
+  .about-news-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .about-news-body time {
+    font-size: 0.75rem;
+  }
+
+  .about-news-body p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+}
+
+/* ==========================================================================
+   Room Sub Page Main Visual (客室ページ専用MV)
+   ========================================================================== */
+.sub-mv.is-room {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    url('../img/room02.webp');
+}
+
+/* ==========================================================================
+     Room Intro Section (客室紹介リスト)
+     ========================================================================== */
+.room-intro-section {
+  padding: 160px 0;
+  background-color: var(--color-shiraume);
+  width: 100%;
+}
+
+.room-intro-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 180px;
+}
+
+.room-card {
+  display: flex;
+  align-items: stretch;
+  gap: 80px;
+  width: 100%;
+}
+
+.room-card.is-reverse {
+  flex-direction: row-reverse;
+}
+
+.room-card-image {
+  flex: 1;
+  max-width: 460px;
+  height: 340px;
+  overflow: hidden;
+}
+
+.room-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.room-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 340px;
+}
+
+.room-card-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--color-roiro);
+  margin-bottom: 0;
+  line-height: 1.2;
+}
+
+.room-card-text {
+  margin-bottom: 0;
+}
+
+.room-card-text p {
+  font-size: 0.825rem;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  color: var(--color-roiro);
+  margin-bottom: 6px;
+}
+
+.room-card-text p:last-child {
+  margin-bottom: 0;
+}
+
+.room-spec-list {
+  border-top: 1px solid #b5b5b5;
+  border-bottom: 1px solid #b5b5b5;
+  padding: 8px 0;
+  margin-bottom: 0;
+  max-width: 320px;
+}
+
+.room-spec-item {
+  display: flex;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+}
+
+.room-spec-item dt {
+  width: 70px;
+  color: #666;
+}
+
+.room-spec-item dd {
+  color: var(--color-roiro);
+}
+
+.room-note {
+  font-size: 0.75rem;
+  color: #555;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+     Room Middle Banner (客室ページ専用・中央の横長画像)
+     ========================================================================== */
+.room-middle-banner {
+  width: 100%;
+  height: 380px;
+  display: flex;
+  gap: 0;
+}
+
+.room-middle-banner::before,
+.room-middle-banner::after {
+  content: "";
+  flex: 1;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
+
+.room-middle-banner::before {
+  background-image: url('../img/room03.webp');
+}
+
+.room-middle-banner::after {
+  background-image: url('../img/room01.webp');
+}
+
+/* ==========================================================================
+     Room Info Section (設備・アメニティ情報エリア)
+     ========================================================================== */
+.room-info-section {
+  padding: 140px 0;
+  background-color: var(--color-shiraume);
+  width: 100%;
+}
+
+.room-info-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.room-info-block {
+  width: 100%;
+}
+
+.room-info-sub-title {
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--color-roiro);
+  margin-bottom: 15px;
+}
+
+.room-info-text {
+  font-size: 0.85rem;
+  line-height: 2.2;
+  letter-spacing: 0.12em;
+  color: #333;
+}
+
+/* ==========================================================================
+   Food Sub Page Main Visual (お料理ページ専用MV)
+   ========================================================================== */
+.sub-mv.is-food {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    url('../img/food_MV.webp');
+}
+
+/* ==========================================================================
+     Food Greeting Section (お料理ページ専用ご挨拶)
+     ========================================================================== */
+.food-greeting {
+  padding: 140px 0;
+  background-color: var(--color-shiraume);
+  width: 100%;
+  overflow: hidden;
+}
+
+.food-greeting-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 4%;
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.food-greeting-text-group {
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  max-width: 100%;
+  width: max-content;
+  height: max-content;
+  box-sizing: border-box;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.food-greeting-title {
+  font-size: 1.6rem;
+  letter-spacing: 0.35em;
+  font-weight: 500;
+  color: var(--color-roiro);
+  line-height: 2;
+  margin-left: 80px;
+}
+
+.food-greeting-text-group p {
+  font-size: 0.9rem;
+  line-height: 2.3;
+  letter-spacing: 0.15em;
+  color: var(--color-roiro);
+  margin-left: 40px;
+  white-space: nowrap;
+}
+
+.food-greeting-text-group p:last-child {
+  margin-left: 0;
+}
+
+/* ==========================================================================
+   Food Gallery Section (お料理写真ギャラリー)
+   ========================================================================== */
+.food-gallery {
+  width: 100%;
+  background-color: var(--color-shiraume);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.food-gallery-row {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+.food-gallery-row.is-full {
+  height: 320px;
+}
+
+.food-gallery-row.is-half {
+  height: 300px;
+}
+
+.food-gallery-item {
+  flex: 1;
+  height: 100%;
+}
+
+.food-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Onsen Sub Page Main Visual (温泉ページ専用MV)
+   ========================================================================== */
+.sub-mv.is-onsen {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    url('../img/onsen_MV.webp');
+  /* 露天風呂のメイン画像 */
+}
+
+/* ==========================================================================
+     Onsen Greeting Section (温泉ページ専用ご挨拶)
+     ========================================================================== */
+.onsen-greeting {
+  padding: 140px 0;
+  background-color: var(--color-shiraume);
+  width: 100%;
+  overflow: hidden;
+}
+
+.onsen-greeting-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 4%;
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.onsen-greeting-text-group {
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  max-width: 100%;
+  width: max-content;
+  height: max-content;
+  box-sizing: border-box;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.onsen-greeting-title {
+  font-size: 1.6rem;
+  letter-spacing: 0.35em;
+  font-weight: 500;
+  color: var(--color-roiro);
+  line-height: 2;
+  margin-left: 80px;
+}
+
+.onsen-greeting-text-group p {
+  font-size: 0.9rem;
+  line-height: 2.3;
+  letter-spacing: 0.15em;
+  color: var(--color-roiro);
+  margin-left: 40px;
+  white-space: nowrap;
+}
+
+.onsen-greeting-text-group p:last-child {
+  margin-left: 0;
+}
+
+/* ==========================================================================
+     Onsen Content & Gallery Section (温泉コンテンツエリア)
+     ========================================================================== */
+.onsen-content-section {
+  width: 100%;
+  background-color: var(--color-shiraume);
+  display: flex;
+  flex-direction: column;
+  gap: 180px;
+}
+
+.onsen-gallery-row.is-full {
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+}
+
+.onsen-gallery-item {
+  width: 100%;
+  height: 100%;
+}
+
+.onsen-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.onsen-card {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.onsen-card.is-reverse {
+  flex-direction: row-reverse;
+}
+
+.onsen-card-title-wrap {
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+}
+
+.onsen-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--color-roiro);
+  line-height: 1.5;
+}
+
+.onsen-card-images {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+}
+
+.onsen-card-img-item {
+  flex: 1;
+  height: 340px;
+  overflow: hidden;
+}
+
+.onsen-card-img-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  object-position: top left;
+}
+
+/* ==========================================================================
+   Access Sub Page Main Visual (交通案内ページ専用MV)
+   ========================================================================== */
+.sub-mv.is-access {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    url('../img/access01.webp');
+  background-position: center top;
+}
+
+/* ==========================================================================
+   Access Info Section (アクセス情報エリア)
+   ========================================================================== */
+.access-info-section {
+  padding: 180px 0;
+  background-color: var(--color-shiraume);
+  width: 100%;
+  overflow: hidden;
+}
+
+.access-info-container {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+}
+
+.access-map-wrap {
+  flex: 1;
+  max-width: 600px;
+  height: 420px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.access-map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  filter: grayscale(100%) brightness(0.92) contrast(1.3);
+}
+
+.access-address-wrap {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.access-address-text-group {
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  height: max-content;
+}
+
+.access-address-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  letter-spacing: 0.4em;
+  font-weight: 500;
+  color: var(--color-roiro);
+  line-height: 1.5;
+  margin-left: 50px;
+}
+
+.access-address-text-group p {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 2.3;
+  letter-spacing: 0.2em;
+  color: var(--color-roiro);
+  white-space: nowrap;
+}
+
+.access-address-text {
+  margin-left: 40px;
+}
+
+.access-address-tel {
+  margin-left: 0;
+}
+
+/* ==========================================================================
+   Reserve Sub Page Main Visual (ご予約ページ専用MV)
+   ========================================================================== */
+.sub-mv.is-reserve {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    url('../img/rese01.png');
+  background-position: center top;
+}
+
+/* ==========================================================================
+   Reserve Content Section (予約コンテンツエリア)
+   ========================================================================== */
+.reserve-content-section {
+  padding: 120px 0;
+  background-color: var(--color-shiraume);
+  width: 100%;
+}
+
+.reserve-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.reserve-plans-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.plan-card {
+  display: block;
+  background-color: #fff;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  width: 100%;
+}
+
+.plan-card-img {
+  width: 100%;
+  height: 260px;
+}
+
+.plan-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.plan-card-info {
+  padding: 35px 40px;
+}
+
+.plan-room-name {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--color-roiro);
+  margin-bottom: 20px;
+}
+
+.plan-detail {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 2.0;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.plan-list-link {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--color-roiro);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  display: inline-block;
+  width: max-content;
+}
+
+.reserve-form-column {
+  width: 320px;
+}
+
+.reserve-widget {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  padding: 30px 20px;
+  position: sticky;
+  top: 40px;
+}
+
+.widget-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.widget-item {
+  flex: 1;
+}
+
+.widget-item label {
+  display: block;
+  font-size: 0.75rem;
+  margin-bottom: 5px;
+  color: #888;
+}
+
+.widget-item select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+}
+
+.widget-links {
+  list-style: none;
+  padding: 0;
+}
+
+.widget-links li {
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.widget-links a {
+  font-size: 0.85rem;
+  color: var(--color-roiro);
+  text-decoration: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.widget-links a::after {
+  content: '>';
+  font-size: 0.7rem;
+}
+
+/* 右側注意書きリスト（アコーディオン） */
+.widget-accordion-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.accordion-trigger {
+  width: 100%;
+  background-color: #e6e6e6;
+  border: none;
+  padding: 14px 15px;
+  text-align: left;
+  font-size: 0.8rem;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  position: relative;
+}
+
+/* --- 下部パノラマ画像エリア（一切変更なし） --- */
+.reserve-bottom-image {
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+}
+
+.reserve-bottom-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
